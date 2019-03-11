@@ -1,0 +1,54 @@
+----
+To view MGC Logging in a webpage, a small html page with ajax calls and a servlet are provided.
+In Genome use the Logging from the GenomeConsole.
+----
+
+If you want to embed a Logging window in to your web application you have to use following resources.
+
+== Resources
+
+=== glogviewerform.html
+
+Form definition of the Logging. Copy (and may modify) this html in your Logging window HTML code. 
+You may change style, and add other elements, but keep input names and ids, because the Javascript relies on stable names.
+
+=== loggingweb.css
+
+Use, modify or integrate css definitions.
+
+=== glogviewer.js, glogform.js, glogbackend.js
+
+Javascript, which handles the form and backend calls.
+
+=== de.micromata.genome.logging.loghtmlwindow.LogHtmlWindowServlet
+
+You have to create your own servlet derived from LogHtmlWindowServlet. Main purpose of your own implementation is to handle authentification. Because Logging contains sensible information, make sure, that only administrator can view the Log page and allowed to calling LogHtmlWindowServlet.
+
+== Put it together
+
+In your HTML initilize Logging
+
+[source,html]
+----
+<script type="text/javascript">
+<!--
+var logBackedUrl = '/loghtml';
+var logViewer = new GLogViewer({
+  logListId : 'glogentries',
+  formId : 'glogform',
+  backendUrl : logBackedUrl,
+  maxItems : 100,
+  logPollTimeout : 1000
+
+});
+$(document).ready(function() {
+	$.datetimeEntry.setDefaults({spinnerImage: '<gwiki:url value="/static/js/datetimeentry-2.0.0/spinnerDefault.png" />'});
+	$('#glogFromDateText').datetimeEntry({datetimeFormat: 'Y-O-D H:M:S'});
+	$('#glogToDateText').datetimeEntry({datetimeFormat: 'Y-O-D H:M:S'});
+});
+//-->
+</script>
+----
+
+The logBackedUrl has to point to your LogHtmlWindowServlet.
+
