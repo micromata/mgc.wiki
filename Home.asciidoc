@@ -1,6 +1,9 @@
+
 ----
- Micromata Genome Commons is a set of Java libraries to build mostly webserver based applications.
+Micromata Genome Commons is a set of Java libraries to build mostly webserver based applications.
 ----
+
+
 
 == About
 
@@ -9,7 +12,7 @@ MGC is collection of Libraries, which is part of the In-House-Product Genome whi
 The MGC Libraries are also used in the OpenSource projects:
 
 * https://github.com/micromata/projectforge[ProjectForge]
-* https://labs.micromata.de/projects/gwiki.html[GWiki]
+* https://labs.micromata.de/gwiki/[GWiki]
 
 == Support
 
